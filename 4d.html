@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Damacai 4D Result — 12/11/2025</title>
+  <style>
+    :root{--bg:#f1f1f1;--card:#fff;--accent:#222;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter, Arial, Helvetica, sans-serif;background:var(--bg);margin:0;padding:24px;display:flex;justify-content:center}
+    .wrap{width:980px;max-width:96%;}
+    .card{background:var(--card);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.08);overflow:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:6px solid #2b2b2b}
+    header h1{font-size:20px;margin:0;color:var(--accent)}
+    .meta{font-size:13px;color:var(--muted);text-align:right}
+
+    .prizes{display:flex}
+    .prizes .side{width:40%;background:#2b2b2b;color:#fff;padding:28px 22px}
+    .prizes .side .label{font-weight:700;font-size:16px;opacity:0.95}
+    .prizes .vals{width:60%;padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
+    .big{font-size:44px;font-weight:800;letter-spacing:2px}
+    .small{font-size:20px;color:var(--muted);margin-top:6px}
+
+    .section{padding:14px 20px;border-top:1px solid #e6e6e6}
+    .section h3{margin:0 0 8px 0;background:#2b2b2b;color:#fff;padding:10px;border-radius:4px;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:10px}
+    .cell{background:#fff;border:1px solid #e6e6e6;padding:18px;text-align:center;font-weight:700;font-size:18px}
+    .controls{display:flex;gap:8px;justify-content:flex-end;padding:10px 20px}
+    .btn{border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+    .btn.primary{background:#2b2b2b;color:#fff}
+    .btn.ghost{background:transparent;border:1px solid #ccc}
+
+    @media (max-width:700px){
+      .prizes{flex-direction:column}
+      .prizes .side,.prizes .vals{width:100%}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1>Damacai 4D — Result</h1>
+        <div class="meta">
+          <div>Date: <strong id="date">12-11-2025 (Wed)</strong></div>
+          <div>Draw No: <strong id="draw">5994-25</strong></div>
+        </div>
+      </header>
+
+      <div class="prizes">
+        <div class="side">
+          <div class="label">1st Prize 首獎</div>
+          <div class="label" style="margin-top:18px">2nd Prize 二獎</div>
+          <div class="label" style="margin-top:18px">3rd Prize 三獎</div>
+        </div>
+        <div class="vals">
+          <div class="big" id="first">4478</div>
+          <div class="big" id="second">2906</div>
+          <div class="big" id="third">9872</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Special 特別獎</h3>
+        <div class="grid" id="special-grid">
+          <!-- special numbers injected here -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Consolation 安慰獎</h3>
+        <div class="grid" id="consolation-grid">
+          <!-- consolation numbers injected here -->
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn ghost" id="copyBtn">Copy text</button>
+        <button class="btn primary" id="downloadCsv">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data extracted from the image
+    const data = {
+      date: '12-11-2025 (Wed)',
+      draw: '5994-25',
+      first: '4478',
+      second: '2906',
+      third: '9872',
+      special: ['1587','8348','3888','4771','4533','7077','5186','8359','5505','2529'],
+      consolation: ['6140','6512','8774','2384','9167','0642','0597','2391','5445','0147']
+    }
+
+    // populate UI
+    document.getElementById('date').textContent = data.date
+    document.getElementById('draw').textContent = data.draw
+    document.getElementById('first').textContent = data.first
+    document.getElementById('second').textContent = data.second
+    document.getElementById('third').textContent = data.third
+
+    const specialGrid = document.getElementById('special-grid')
+    data.special.forEach(n => {
+      const d = document.createElement('div')
+      d.className = 'cell'
+      d.textContent = n
+      specialGrid.appendChild(d)
+    })
+
+    const conGrid = document.getElementById('consolation-grid')
+    data.consolation.forEach(n => {
+      const d = document.createElement('div')
+      d.className = 'cell'
+      d.textContent = n
+      conGrid.appendChild(d)
+    })
+
+    // Copy text
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      const text = `Date: ${data.date}\nDraw: ${data.draw}\n1st: ${data.first}\n2nd: ${data.second}\n3rd: ${data.third}\nSpecial: ${data.special.join(', ')}\nConsolation: ${data.consolation.join(', ')}`
+      try{
+        await navigator.clipboard.writeText(text)
+        alert('Results copied to clipboard')
+      }catch(e){
+        prompt('Copy the text below', text)
+      }
+    })
+
+    // Download CSV
+    document.getElementById('downloadCsv').addEventListener('click', ()=>{
+      const rows = [
+        ['Date', data.date],
+        ['Draw', data.draw],
+        ['1st', data.first],
+        ['2nd', data.second],
+        ['3rd', data.third],
+        ['Special', data.special.join(' | ')],
+        ['Consolation', data.consolation.join(' | ')]
+      ]
+      const csv = rows.map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')
+      const blob = new Blob([csv], {type: 'text/csv'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `damacai-4d-${data.date.replace(/[^0-9]/g,'')}.csv`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    })
+  </script>
+</body>
+</html>
